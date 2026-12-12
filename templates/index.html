@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DNA Analyzer</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>DNA ANALYZER</h1>
+    <p>Bioinformatics Sequence Analysis Tool</p>
+</header>
+
+<main>
+
+    <section class="input-section">
+        <h2>Enter DNA Sequence</h2>
+
+        <form action="/analyze" method="POST">
+            <textarea
+                name="dna_sequence"
+                placeholder="Enter your DNA sequence here..."
+                required></textarea>
+
+            <button type="submit">Analyze DNA</button>
+        </form>
+    </section>
+
+    {% if error %}
+    <section class="results">
+        <h2>Error</h2>
+        <p>{{ error }}</p>
+    </section>
+    {% endif %}
+
+    {% if results %}
+
+    <section class="results">
+        <h2>DNA Analysis Dashboard</h2>
+
+        <div class="stats-container">
+
+            <div class="stat-card">
+                <h3>Sequence Length</h3>
+                <p>{{ results.length }} bp</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>GC Content</h3>
+                <p>{{ results.gc_percentage }}%</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>AT Content</h3>
+                <p>{{ results.at_percentage }}%</p>
+            </div>
+
+        </div>
+
+        <h2>Nucleotide Count</h2>
+
+        <div class="stats-container">
+
+            <div class="stat-card">
+                <h3>Adenine (A)</h3>
+                <p>{{ results.A }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Thymine (T)</h3>
+                <p>{{ results.T }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Guanine (G)</h3>
+                <p>{{ results.G }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Cytosine (C)</h3>
+                <p>{{ results.C }}</p>
+            </div>
+
+        </div>
+
+        <div class="result-box">
+            <h3>DNA Sequence</h3>
+            <p class="sequence">{{ results.dna }}</p>
+        </div>
+
+        <div class="result-box">
+            <h3>Complementary DNA</h3>
+            <p class="sequence">{{ results.complement }}</p>
+        </div>
+
+        <div class="result-box">
+            <h3>Reverse Complement</h3>
+            <p class="sequence">{{ results.reverse_complement }}</p>
+        </div>
+
+        <div class="result-box">
+            <h3>RNA Sequence</h3>
+            <p class="sequence">{{ results.rna }}</p>
+        </div>
+
+        <div class="result-box">
+            <h3>Reverse RNA</h3>
+            <p class="sequence">{{ results.reverse_rna }}</p>
+        </div>
+
+        <div class="result-box pink-box">
+            <h3>Codons</h3>
+            <p class="sequence">{{ results.codons }}</p>
+        </div>
+
+        <div class="result-box mint-box">
+            <h3>Protein Translation</h3>
+            <p class="sequence">{{ results.protein }}</p>
+        </div>
+
+        <div class="result-box pink-box">
+            <h3>Original RNA ORFs</h3>
+            <p class="sequence">{{ results.original_orfs }}</p>
+        </div>
+
+        <div class="result-box mint-box">
+            <h3>Reverse RNA ORFs</h3>
+            <p class="sequence">{{ results.reverse_orfs }}</p>
+        </div>
+
+    </section>
+
+    {% endif %}
+
+</main>
+
+</body>
+</html>
+
